@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Note</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+    <div class="main w-full min-h-screen bg-zinc-900 p-10">
+
+        <div class="form p-10 mx-auto bg-zinc-800 rounded-lg my-10">
+
+            <h1 class="text-white text-3xl mb-5">
+                Edit Note
+            </h1>
+
+            <form action="/edit/<%= note._id %>" method="POST">
+
+                <input
+                    class="block w-full px-5 py-2 bg-zinc-700 text-white"
+                    type="text"
+                    name="title"
+                    value="<%= note.title %>"
+                    required
+                >
+
+                <textarea
+                    class="block mt-5 w-full px-5 py-10 resize-none bg-zinc-700 text-white"
+                    name="notes"
+                    required
+                ><%= note.notes %></textarea>
+
+                <input
+                    class="block mt-5 px-5 py-2 bg-blue-500 text-white"
+                    type="submit"
+                    value="Update Note"
+                >
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

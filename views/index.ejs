@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notes App</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+
+        /* Page animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Note animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease;
+        }
+
+        .note-card {
+            animation: slideUp 0.5s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .input-field {
+            transition: border 0.2s ease, transform 0.2s ease;
+        }
+
+        .input-field:focus {
+            transform: translateY(-1px);
+            outline: none;
+        }
+
+    </style>
+</head>
+
+
+<body class="bg-zinc-950 text-white">
+
+
+    <div class="min-h-screen px-4 py-6 sm:px-8 lg:px-12">
+
+
+        <!-- Header -->
+        <header class="max-w-6xl mx-auto mb-8 fade-in">
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold">
+                Notes App
+            </h1>
+
+            <p class="text-zinc-400 mt-2 text-sm sm:text-base">
+                Create, edit and manage your notes
+            </p>
+
+            <a
+    href="/about"
+    class="px-4 py-2 bg-black-500 rounded-lg"
+>
+    About
+</a>
+
+        </header>
+
+
+        <!-- Create Note -->
+        <section
+            class="max-w-6xl mx-auto bg-zinc-900 rounded-2xl p-5 sm:p-8 lg:p-10 shadow-lg fade-in"
+        >
+
+            <h2 class="text-xl sm:text-2xl font-semibold mb-6">
+                Create New Note
+            </h2>
+
+
+            <form id="noteForm" action="/create" method="POST">
+
+
+                <!-- Title -->
+                <div>
+
+                    <label
+                        for="title"
+                        class="block text-sm text-zinc-300 mb-2"
+                    >
+                        Title
+                    </label>
+
+                    <input
+                        id="title"
+                        name="title"
+                        type="text"
+                        placeholder="Enter note title"
+                        class="input-field w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white"
+                    >
+
+                    <p
+                        id="titleError"
+                        class="text-red-400 text-sm mt-2 hidden"
+                    ></p>
+
+                </div>
+
+
+                <!-- Notes -->
+                <div class="mt-5">
+
+                    <label
+                        for="notes"
+                        class="block text-sm text-zinc-300 mb-2"
+                    >
+                        Notes
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        rows="5"
+                        placeholder="Write your note here..."
+                        class="input-field w-full px-4 py-3 bg-zinc-800 border border-zinc-700 rounded-lg text-white resize-none"
+                    ></textarea>
+
+                    <p
+                        id="notesError"
+                        class="text-red-400 text-sm mt-2 hidden"
+                    ></p>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    class="btn mt-6 px-6 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg font-medium"
+                >
+                    Create Note
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+
+        <!-- Notes -->
+        <section class="max-w-6xl mx-auto mt-10">
+
+            <div class="flex items-center justify-between mb-5">
+
+                <h2 class="text-2xl sm:text-3xl font-semibold">
+                    My Notes
+                </h2>
+                <span id="noteCount">
+                    <%= notes.length %>
+                </span>
+                <span>
+                    notes
+                </span>
+                <button
+    id="showCountBtn"
+    class="mt-4 px-4 py-2 bg-purple-500 rounded-lg"
+>
+    Update Note Count
+</button>
+
+            </div>
+
+
+            <% if (notes.length > 0) { %>
+
+
+                <!-- Responsive Grid -->
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                >
+
+
+                    <% notes.forEach(function(note) { %>
+
+
+                        <article
+                            class="note-card bg-zinc-900 rounded-2xl p-5 flex flex-col justify-between"
+                        >
+
+
+                            <div>
+
+                                <h3
+                                    class="text-xl sm:text-2xl font-semibold break-words"
+                                >
+                                    <%= note.title %>
+                                </h3>
+
+
+                                <p
+                                    class="text-zinc-400 mt-3 leading-relaxed break-words"
+                                >
+                                    <%= note.notes %>
+                                </p>
+
+                            </div>
+
+
+
+                            <!-- Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+
+
+                                <!-- Edit -->
+                                <a
+                                    href="/edit/<%= note._id %>"
+                                    class="btn flex-1 text-center px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg"
+                                >
+                                    Edit
+                                </a>
+
+
+                                <!-- Delete -->
+                                <form
+                                    action="/delete/<%= note._id %>"
+                                    method="POST"
+                                    class="flex-1"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn w-full px-4 py-2 bg-red-500 hover:bg-red-600 rounded-lg"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+
+                        </article>
+
+
+                    <% }) %>
+
+
+                </div>
+
+
+            <% } else { %>
+
+
+                <div
+                    class="bg-zinc-900 rounded-2xl p-10 text-center"
+                >
+
+                    <p class="text-zinc-400">
+                        No notes yet. Create your first note!
+                    </p>
+
+                </div>
+
+
+            <% } %>
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- Client-side validation -->
+    <script>
+
+        const form = document.getElementById("noteForm");
+
+        const titleInput = document.getElementById("title");
+        const notesInput = document.getElementById("notes");
+
+        const titleError = document.getElementById("titleError");
+        const notesError = document.getElementById("notesError");
+        const noteCount = document.getElementById("noteCount");
+
+const showCountBtn =
+    document.getElementById("showCountBtn");
+
+
+showCountBtn.addEventListener("click", function () {
+
+    const cards =
+        document.querySelectorAll(".note-card");
+
+    noteCount.textContent = cards.length;
+
+});
+
+
+        form.addEventListener("submit", function(event) {
+
+            let isValid = true;
+
+
+            titleError.classList.add("hidden");
+            notesError.classList.add("hidden");
+
+
+            const title = titleInput.value.trim();
+            const notes = notesInput.value.trim();
+
+
+            // Title validation
+            if (title === "") {
+
+                event.preventDefault();
+
+                titleError.textContent = "Title is required";
+                titleError.classList.remove("hidden");
+
+                isValid = false;
+
+            } else if (title.length < 3) {
+
+                event.preventDefault();
+
+                titleError.textContent =
+                    "Title must be at least 3 characters";
+
+                titleError.classList.remove("hidden");
+
+                isValid = false;
+
+            }
+
+
+            // Notes validation
+            if (notes === "") {
+
+                event.preventDefault();
+
+                notesError.textContent = "Notes are required";
+                notesError.classList.remove("hidden");
+
+                isValid = false;
+
+            } else if (notes.length < 5) {
+
+                event.preventDefault();
+
+                notesError.textContent =
+                    "Notes must be at least 5 characters";
+
+                notesError.classList.remove("hidden");
+
+                isValid = false;
+
+            }
+
+
+            if (isValid) {
+                console.log("Form validation successful");
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
+

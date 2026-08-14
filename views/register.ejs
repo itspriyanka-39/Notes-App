@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-950 text-white">
+
+    <div class="min-h-screen flex items-center justify-center px-4">
+
+        <div class="bg-zinc-900 p-6 sm:p-10 rounded-2xl w-full max-w-md">
+
+            <h1 class="text-3xl font-bold mb-2">
+                Create Account
+            </h1>
+
+            <p class="text-zinc-400 mb-6">
+                Create your Notes App account
+            </p>
+
+
+            <form id="registerForm" action="/register" method="POST">
+
+                <!-- Username -->
+                <label class="block text-sm mb-2">
+                    Username
+                </label>
+
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="Enter username"
+                    class="w-full px-4 py-3 bg-zinc-800 rounded-lg outline-none"
+                >
+
+                <p
+                    id="usernameError"
+                    class="text-red-400 text-sm mt-2 hidden"
+                ></p>
+
+
+                <!-- Password -->
+                <label class="block text-sm mt-5 mb-2">
+                    Password
+                </label>
+
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Enter password"
+                    class="w-full px-4 py-3 bg-zinc-800 rounded-lg outline-none"
+                >
+
+                <p
+                    id="passwordError"
+                    class="text-red-400 text-sm mt-2 hidden"
+                ></p>
+
+
+                <!-- Password strength -->
+                <div class="mt-3">
+
+                    <div class="h-2 bg-zinc-700 rounded-full">
+
+                        <div
+                            id="strengthBar"
+                            class="h-2 rounded-full w-0 transition-all duration-300"
+                        ></div>
+
+                    </div>
+
+                    <p
+                        id="strengthText"
+                        class="text-sm text-zinc-400 mt-2"
+                    >
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="w-full mt-6 px-5 py-3 bg-green-500 hover:bg-green-600 rounded-lg transition"
+                >
+                    Register
+                </button>
+
+            </form>
+
+
+            <p class="text-zinc-400 mt-5 text-sm">
+
+                Already have an account?
+
+                <a
+                    href="/login"
+                    class="text-blue-400 hover:underline"
+                >
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const form = document.getElementById("registerForm");
+
+        const username = document.getElementById("username");
+        const password = document.getElementById("password");
+
+        const usernameError =
+            document.getElementById("usernameError");
+
+        const passwordError =
+            document.getElementById("passwordError");
+
+        const strengthBar =
+            document.getElementById("strengthBar");
+
+        const strengthText =
+            document.getElementById("strengthText");
+
+
+        // Password strength
+        password.addEventListener("input", function () {
+
+            const value = password.value;
+
+            let strength = 0;
+
+            if (value.length >= 8) {
+                strength++;
+            }
+
+            if (/[A-Z]/.test(value)) {
+                strength++;
+            }
+
+            if (/[0-9]/.test(value)) {
+                strength++;
+            }
+
+            if (/[^A-Za-z0-9]/.test(value)) {
+                strength++;
+            }
+
+
+            if (value.length === 0) {
+
+                strengthBar.style.width = "0%";
+                strengthText.textContent = "";
+
+            }
+            else if (strength <= 1) {
+
+                strengthBar.style.width = "25%";
+                strengthText.textContent = "Weak password";
+
+            }
+            else if (strength === 2) {
+
+                strengthBar.style.width = "50%";
+                strengthText.textContent = "Medium password";
+
+            }
+            else if (strength === 3) {
+
+                strengthBar.style.width = "75%";
+                strengthText.textContent = "Strong password";
+
+            }
+            else {
+
+                strengthBar.style.width = "100%";
+                strengthText.textContent = "Very strong password";
+
+            }
+
+        });
+
+
+        // Form validation
+        form.addEventListener("submit", function (event) {
+
+            let valid = true;
+
+            usernameError.classList.add("hidden");
+            passwordError.classList.add("hidden");
+
+
+            const usernameValue =
+                username.value.trim();
+
+            const passwordValue =
+                password.value;
+
+
+            // Username validation
+            if (usernameValue.length < 3) {
+
+                event.preventDefault();
+
+                usernameError.textContent =
+                    "Username must be at least 3 characters";
+
+                usernameError.classList.remove("hidden");
+
+                valid = false;
+
+            }
+
+
+            // Password validation
+            if (passwordValue.length < 8) {
+
+                event.preventDefault();
+
+                passwordError.textContent =
+                    "Password must contain at least 8 characters";
+
+                passwordError.classList.remove("hidden");
+
+                valid = false;
+
+            }
+
+            if (!/[A-Z]/.test(passwordValue)) {
+
+                event.preventDefault();
+
+                passwordError.textContent =
+                    "Password must contain at least one uppercase letter";
+
+                passwordError.classList.remove("hidden");
+
+                valid = false;
+
+            }
+
+            if (!/[0-9]/.test(passwordValue)) {
+
+                event.preventDefault();
+
+                passwordError.textContent =
+                    "Password must contain at least one number";
+
+                passwordError.classList.remove("hidden");
+
+                valid = false;
+
+            }
+
+            if (!/[^A-Za-z0-9]/.test(passwordValue)) {
+
+                event.preventDefault();
+
+                passwordError.textContent =
+                    "Password must contain at least one special character";
+
+                passwordError.classList.remove("hidden");
+
+                valid = false;
+
+            }
+
+
+            if (valid) {
+
+                console.log("Registration validation successful");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900">
+
+    <div class="w-full min-h-screen flex items-center justify-center">
+
+        <div class="bg-zinc-800 p-10 rounded-lg w-96">
+
+            <h1 class="text-white text-3xl mb-6">
+                Login
+            </h1>
+
+            <form action="/login" method="POST">
+
+                <input
+                    class="block w-full px-5 py-3 bg-zinc-700 text-white rounded"
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    required
+                >
+
+                <input
+                    class="block w-full px-5 py-3 bg-zinc-700 text-white rounded mt-4"
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button
+                    class="block w-full mt-5 px-5 py-3 bg-blue-500 text-white rounded"
+                    type="submit"
+                >
+                    Login
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
